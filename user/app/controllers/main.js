@@ -52,7 +52,7 @@ function renderListProduct(data) {
   data.forEach(function (product) {
     content += `
       <div class="flex flex-col rounded-2xl bg-white p-5 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
-        <img src="${product.img}" alt="${product.name}" class="h-64 w-full rounded-xl object-contain" onerror="this.onerror=null;this.src='./assets/img/product-header2.png'" />
+        <img src="${product.img}" alt="${product.name}" referrerpolicy="no-referrer" class="h-64 w-full rounded-xl object-contain" onerror="this.onerror=null;this.src='./assets/img/product-header2.png'" />
         <div class="mt-5 flex items-start justify-between gap-3">
           <div>
             <h3 class="text-xl font-bold text-navy">${product.name}</h3>
@@ -159,7 +159,7 @@ function renderCart() {
     content += `
       <tr class="border-b">
         <td class="p-2">${i + 1}</td>
-        <td class="p-2"><img src="${item.product.img}" alt="${item.product.name}" class="mx-auto h-12 w-12 object-contain" /></td>
+        <td class="p-2"><img src="${item.product.img}" alt="${item.product.name}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./assets/img/product-header2.png'" class="mx-auto h-12 w-12 object-contain" /></td>
         <td class="p-2 text-left font-semibold">${item.product.name}</td>
         <td class="p-2">${formatPrice(item.product.price)}</td>
         <td class="p-2">
