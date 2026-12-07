@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberPhone</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+      integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w=="
+      crossorigin="anonymous"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      //khai báo màu + font dùng chung
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2a73dd",
+              navy: "#1d365e",
+              light: "#f5f9fe",
+            },
+            fontFamily: {
+              sans: ["Nunito Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-light font-sans text-slate-600">
+    <!-- BEGIN HEADER -->
+    <header class="fixed z-10 w-full bg-light shadow">
+      <nav class="container mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+        <a href="#" class="text-3xl font-bold text-primary">CyberPhone</a>
+
+        <div class="flex items-center gap-3 lg:order-last">
+          <!-- BEGIN NÚT GIỎ HÀNG -->
+          <button
+            class="relative h-11 w-11 rounded-full bg-white text-xl text-primary shadow transition hover:shadow-inner"
+            onclick="openCart()"
+          >
+            <i class="fa fa-shopping-cart"></i>
+            <span
+              id="cartCount"
+              class="absolute -right-1 -top-1 min-w-[20px] rounded-full bg-red-500 px-1 text-xs font-bold leading-5 text-white"
+              >0</span
+            >
+          </button>
+          <!-- END NÚT GIỎ HÀNG -->
+
+          <button id="btnMenu" class="text-2xl text-navy lg:hidden">
+            <i class="fa fa-bars"></i>
+          </button>
+        </div>
+
+        <ul
+          id="navMenu"
+          class="hidden w-full text-center font-semibold text-navy lg:ml-auto lg:mr-8 lg:flex lg:w-auto lg:items-center lg:gap-8"
+        >
+          <li><a href="#" class="block py-3 text-primary">Home</a></li>
+          <li><a href="#shop" class="block py-3 hover:text-primary">Shop</a></li>
+          <li>
+            <a href="../admin/index.html" class="block py-3 hover:text-primary">Admin</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <!-- END HEADER -->
+
+    <!-- BEGIN CAROUSEL -->
+    <section
+      class="bg-[url('./assets/img/product-header-bg.jpg')] bg-cover bg-bottom py-28 md:py-40 lg:py-52"
+    >
+      <div class="container mx-auto grid grid-cols-1 items-center gap-6 px-4 md:grid-cols-2">
+        <div>
+          <h1 class="text-5xl font-bold text-primary md:text-7xl">CyberPhone</h1>
+          <h3 class="mb-6 mt-2 text-2xl font-semibold text-navy">
+            Best Smartphone of 2026!
+          </h3>
+          <p class="mb-6 text-lg">
+            Mua sắm điện thoại Samsung, iPhone chính hãng với giá tốt nhất.
+            Giao hàng nhanh, bảo hành uy tín.
+          </p>
+          <a
+            href="#shop"
+            class="inline-block rounded-lg bg-gradient-to-r from-blue-400 to-primary px-10 py-4 font-semibold text-white transition hover:opacity-75"
+          >
+            <i class="fa fa-shopping-cart"></i> Shop
+          </a>
+        </div>
+        <div class="hidden md:block">
+          <img class="w-full" src="./assets/img/product-header2.png" alt="" />
+        </div>
+      </div>
+    </section>
+    <!-- END CAROUSEL -->
+
+    <!-- BEGIN PRODUCTS -->
+    <section id="shop" class="container mx-auto scroll-mt-20 px-4 py-20">
+      <h2 class="mb-12 text-center text-4xl font-bold text-navy">
+        -Featured Products-
+      </h2>
+
+      <!-- BEGIN FILTER -->
+      <div class="mb-8 flex items-center justify-end gap-3">
+        <label for="selectType" class="whitespace-nowrap font-semibold text-navy">Loại sản phẩm:</label>
+        <select
+          id="selectType"
+          class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-navy outline-none focus:border-primary sm:w-52"
+          onchange="handleFilter()"
+        >
+          <option value="all">Tất cả</option>
+          <option value="samsung">Samsung</option>
+          <option value="iphone">Iphone</option>
+        </select>
+      </div>
+      <!-- END FILTER -->
+
+      <p id="loading" class="text-center">Đang tải sản phẩm...</p>
+      <div id="productList" class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+    <!-- END PRODUCTS -->
+
+    <!-- BEGIN FOOTER -->
+    <footer class="bg-primary pb-14 text-white">
+      <img class="mb-14 w-full" src="./assets/img/angle-up-light.svg" alt="" />
+      <div
+        class="container mx-auto flex flex-col items-center justify-between gap-3 px-4 sm:flex-row"
+      >
+        <p>© 2026 CyberPhone</p>
+        <ul class="flex gap-6 font-semibold">
+          <li><a href="#" class="hover:opacity-75">Home</a></li>
+          <li><a href="#shop" class="hover:opacity-75">Shop</a></li>
+          <li><a href="../admin/index.html" class="hover:opacity-75">Admin</a></li>
+        </ul>
+      </div>
+    </footer>
+    <!-- END FOOTER -->
+
+    <!-- BEGIN MODAL GIỎ HÀNG -->
+    <div
+      id="cartModal"
+      class="fixed inset-0 z-50 hidden items-start justify-center overflow-y-auto bg-black/50 p-4"
+    >
+      <div class="mt-10 w-full max-w-4xl rounded-2xl bg-light shadow-xl">
+        <div class="flex items-center justify-between border-b px-6 py-4">
+          <h4 class="text-2xl font-bold text-primary">
+            <i class="fa fa-shopping-cart"></i> Giỏ hàng
+          </h4>
+          <button class="text-3xl leading-none text-slate-400 hover:text-navy" onclick="closeCart()">
+            &times;
+          </button>
+        </div>
+        <div class="overflow-x-auto p-6">
+          <table class="w-full min-w-[640px] bg-white text-center">
+            <thead class="bg-primary text-white">
+              <tr>
+                <th class="p-2">STT</th>
+                <th class="p-2">Hình</th>
+                <th class="p-2">Tên</th>
+                <th class="p-2">Giá</th>
+                <th class="p-2">Số lượng</th>
+                <th class="p-2">Thành tiền</th>
+                <th class="p-2"></th>
+              </tr>
+            </thead>
+            <tbody id="tblCart"></tbody>
+          </table>
+        </div>
+        <div
+          class="flex flex-col items-center justify-between gap-3 border-t px-6 py-4 sm:flex-row"
+        >
+          <h5 class="text-xl font-bold text-navy">
+            Tổng tiền: <span id="totalPrice" class="text-primary">$0</span>
+          </h5>
+          <button
+            id="btnCheckout"
+            class="rounded-lg bg-gradient-to-r from-blue-400 to-primary px-8 py-3 font-semibold text-white transition hover:opacity-75"
+          >
+            <i class="fa fa-credit-card"></i> Thanh toán
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- END MODAL GIỎ HÀNG -->
+
+    <!-- Thông báo nhỏ -->
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-8 left-1/2 z-[60] w-max max-w-[90vw] text-center -translate-x-1/2 translate-y-24 rounded-lg bg-navy px-6 py-3 font-semibold text-white opacity-0 transition duration-300"
+    ></div>
+
+    <!-- axios cdn -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.21.1/axios.min.js"
+      integrity="sha512-YiweniDPqprdTP7mvKVpKWv3jMGTY9frHzOTmDqbutoqcypYCRo8nfKhhDKnSiXTTMN0kBrDtTozIlM11wqcAg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script type="module" src="./app/controllers/main.js"></script>
+  </body>
+</html>
