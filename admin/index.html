@@ -1,15 +1,359 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản lý sản phẩm</title>
+    <title>CyberPhone - Quản trị</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2a73dd",
+              navy: "#1d365e",
+              light: "#f5f9fe",
+            },
+            fontFamily: {
+              sans: ["Nunito Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body>
-    <!--
-      PHẦN 2: TRANG QUẢN TRỊ
-    -->
-    
-    <a href="../index.html">Quay lại</a>
+  <body class="min-h-screen bg-light font-sans text-slate-600">
+    <header class="bg-white shadow-sm">
+      <div
+        class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
+        <a
+          class="flex items-center gap-2.5 text-xl font-extrabold text-primary"
+          href="../index.html"
+        >
+          <span
+            class="grid h-10 w-10 place-items-center rounded-xl bg-primary text-white"
+          >
+            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+          </span>
+          <span>CyberPhone</span>
+        </a>
+        <nav class="flex h-full items-center gap-5 text-sm font-bold sm:gap-7">
+          <a
+            class="text-navy transition hover:text-primary"
+            href="../user/index.html"
+            >Cửa hàng</a
+          >
+          <a
+            class="border-b-2 border-primary py-5 text-primary"
+            href="#"
+            aria-current="page"
+          >
+            Quản trị
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div
+        class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div>
+          <p
+            class="text-xs font-extrabold uppercase tracking-[0.16em] text-primary"
+          >
+            Hệ thống quản lý
+          </p>
+          <h1
+            class="mt-1 text-2xl font-extrabold leading-tight text-navy sm:text-3xl"
+          >
+            Quản lý sản phẩm
+          </h1>
+        </div>
+        <button
+          id="btnOpenAdd"
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-extrabold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
+          type="button"
+        >
+          <i class="fas fa-plus" aria-hidden="true"></i>
+          Thêm sản phẩm
+        </button>
+      </div>
+
+      <section
+        class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        aria-label="Công cụ quản lý sản phẩm"
+      >
+        <div class="relative w-full sm:max-w-md">
+          <i
+            class="fas fa-search pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+            aria-hidden="true"
+          ></i>
+          <input
+            id="searchInput"
+            class="h-11 w-full rounded-lg border border-slate-200 bg-white pl-11 pr-4 text-navy outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-blue-100"
+            type="search"
+            placeholder="Tìm kiếm theo tên sản phẩm..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="flex items-center justify-between gap-3 sm:justify-end">
+          <label class="font-bold text-navy" for="sortPrice">Sắp xếp:</label>
+          <select
+            id="sortPrice"
+            class="h-11 min-w-40 rounded-lg border border-slate-200 bg-white px-3 text-navy outline-none focus:border-primary focus:ring-4 focus:ring-blue-100"
+          >
+            <option value="">Mặc định</option>
+            <option value="asc">Giá tăng dần</option>
+            <option value="desc">Giá giảm dần</option>
+          </select>
+        </div>
+      </section>
+
+      <section
+        class="overflow-hidden rounded-xl bg-white shadow-[0_8px_28px_rgba(29,54,94,0.08)]"
+      >
+        <div
+          class="flex min-h-16 items-center justify-between gap-3 border-b border-slate-200 px-4 sm:px-6"
+        >
+          <h2 class="text-base font-extrabold text-navy sm:text-lg">
+            Danh sách sản phẩm
+          </h2>
+          <span
+            id="productCount"
+            class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-extrabold text-primary sm:text-sm"
+          >
+            0 sản phẩm
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[900px] border-collapse text-left text-sm">
+            <thead
+              class="bg-slate-50 text-xs font-extrabold uppercase tracking-wide text-navy"
+            >
+              <tr>
+                <th class="px-4 py-3.5">STT</th>
+                <th class="px-4 py-3.5">Sản phẩm</th>
+                <th class="px-4 py-3.5">Giá</th>
+                <th class="px-4 py-3.5">Màn hình</th>
+                <th class="px-4 py-3.5">Camera</th>
+                <th class="px-4 py-3.5">Loại</th>
+                <th class="px-4 py-3.5 text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="tblProduct" class="divide-y divide-slate-100">
+              <tr>
+                <td class="h-44 text-center text-slate-400" colspan="7">
+                  Đang tải dữ liệu...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="productModal"
+      class="fixed inset-0 z-50 hidden items-start justify-center overflow-y-auto bg-slate-900/50 px-4 py-8"
+      aria-hidden="true"
+    >
+      <div
+        class="my-auto w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6"
+        >
+          <h2 id="modalTitle" class="text-lg font-extrabold text-navy">
+            Thêm sản phẩm
+          </h2>
+          <button
+            id="btnCloseModal"
+            class="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200 focus:outline-none focus:ring-4 focus:ring-slate-200"
+            type="button"
+            aria-label="Đóng"
+          >
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+        <form id="productForm" class="p-5 sm:p-6" novalidate>
+          <input id="productId" type="hidden" />
+          <div class="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+            <div class="flex flex-col sm:col-span-2">
+              <label class="mb-1.5 text-sm font-bold text-navy" for="name">
+                Tên sản phẩm <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="name"
+                class="h-11 rounded-lg border border-slate-200 px-3 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+                type="text"
+                placeholder="Nhập tên sản phẩm"
+              />
+              <small
+                id="nameError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+            <div class="flex flex-col">
+              <label class="mb-1.5 text-sm font-bold text-navy" for="price">
+                Giá <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="price"
+                class="h-11 rounded-lg border border-slate-200 px-3 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="0"
+              />
+              <small
+                id="priceError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+            <div class="flex flex-col">
+              <label class="mb-1.5 text-sm font-bold text-navy" for="type">
+                Loại <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="type"
+                class="h-11 rounded-lg border border-slate-200 bg-white px-3 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+              >
+                <option value="">Chọn loại</option>
+                <option value="iphone">iPhone</option>
+                <option value="samsung">Samsung</option>
+              </select>
+              <small
+                id="typeError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+            <div class="flex flex-col sm:col-span-2">
+              <label class="mb-1.5 text-sm font-bold text-navy" for="screen">
+                Màn hình <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="screen"
+                class="h-11 rounded-lg border border-slate-200 px-3 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+                type="text"
+                placeholder="Screen"
+              />
+              <small
+                id="screenError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+            <div class="flex flex-col">
+              <label
+                class="mb-1.5 text-sm font-bold text-navy"
+                for="backCamera"
+              >
+                Camera sau <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="backCamera"
+                class="h-11 rounded-lg border border-slate-200 px-3 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+                type="text"
+                placeholder="Back Camera"
+              />
+              <small
+                id="backCameraError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+            <div class="flex flex-col">
+              <label
+                class="mb-1.5 text-sm font-bold text-navy"
+                for="frontCamera"
+              >
+                Camera trước <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="frontCamera"
+                class="h-11 rounded-lg border border-slate-200 px-3 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+                type="text"
+                placeholder="Front Camera"
+              />
+              <small
+                id="frontCameraError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+            <div class="flex flex-col sm:col-span-2">
+              <label class="mb-1.5 text-sm font-bold text-navy" for="img">
+                Link hình ảnh <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="img"
+                class="h-11 rounded-lg border border-slate-200 px-3 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+                type="text"
+                placeholder="link hình ảnh"
+              />
+              <small
+                id="imgError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+            <div class="flex flex-col sm:col-span-2">
+              <label class="mb-1.5 text-sm font-bold text-navy" for="desc">
+                Mô tả <span class="text-red-500">*</span>
+              </label>
+              <textarea
+                id="desc"
+                class="resize-y rounded-lg border border-slate-200 px-3 py-2.5 text-navy outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
+                rows="3"
+                placeholder="Nhập mô tả sản phẩm"
+              ></textarea>
+              <small
+                id="descError"
+                class="mt-1 min-h-4 text-xs text-red-600"
+              ></small>
+            </div>
+          </div>
+          <div
+            class="mt-5 flex justify-end gap-3 border-t border-slate-200 pt-4"
+          >
+            <button
+              id="btnCancel"
+              class="min-h-10 rounded-lg bg-slate-100 px-5 py-2 font-bold text-navy transition hover:bg-slate-200 focus:outline-none focus:ring-4 focus:ring-slate-200"
+              type="button"
+            >
+              Hủy
+            </button>
+            <button
+              id="btnSubmit"
+              class="min-h-10 rounded-lg bg-primary px-5 py-2 font-extrabold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-wait disabled:opacity-60"
+              type="submit"
+            >
+              Thêm sản phẩm
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-[100] min-w-[280px] -translate-x-1/2 translate-y-24 rounded-lg bg-navy px-5 py-3 text-center font-bold text-white opacity-0 shadow-lg transition duration-300"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.21.1/axios.min.js"></script>
+    <script type="module" src="./app/controllers/main.js"></script>
   </body>
 </html>
